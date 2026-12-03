@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 
@@ -31,8 +32,10 @@ def main():
 
     original = cv2.cvtColor(image, cv2.COLOR_GRAY2BGR)
     marked = original.copy()
+    candidate_boxes = []
     for number, contour in enumerate(candidates, start=1):
         x, y, width, height = cv2.boundingRect(contour)
+        candidate_boxes.append({"number": number, "bbox": [x, y, x + width, y + height]})
         cv2.rectangle(marked, (x, y), (x + width - 1, y + height - 1), (0, 80, 255), 2)
         cv2.putText(marked, str(number), (min(x, image.shape[1] - 16), max(14, y - 4)),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.45, (0, 80, 255), 1, cv2.LINE_AA)
@@ -41,6 +44,14 @@ def main():
     if not cv2.imwrite(str(output_path), comparison):
         print("[확인 필요] 후보 표시 사진을 저장하지 못했습니다.")
         return 1
+
+    record = {
+        "image_sha256": hashlib.sha256(image_path.read_bytes()).hexdigest(),
+        "candidates": candidate_boxes,
+    }
+    (folder / "outputs" / "candidate_boxes.json").write_text(
+        json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
 
     print(f"[완료] 밝은 영역에서 후보 {len(candidates)}개를 표시했습니다.")
     print("숫자는 큰 영역부터 매긴 순서이며, 불량 확률이 아닙니다.")

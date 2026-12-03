@@ -1,3 +1,5 @@
+import hashlib
+import json
 from pathlib import Path
 
 import cv2
@@ -30,6 +32,18 @@ def main():
     if not cv2.imwrite(str(output_path), crop):
         print("[확인 필요] 잘라낸 사진을 저장하지 못했습니다.")
         return 1
+
+    metadata = {
+        "source_image": image_path.name,
+        "crop_x": x,
+        "crop_y": y,
+        "width": size,
+        "height": size,
+        "crop_sha256": hashlib.sha256(output_path.read_bytes()).hexdigest(),
+    }
+    (folder / "outputs" / "crop_metadata.json").write_text(
+        json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
 
     print("[완료] 검사 구역 한 장을 잘라 저장했습니다.")
     print(f"가로: {crop.shape[1]}픽셀")
