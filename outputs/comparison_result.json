@@ -1,0 +1,71 @@
+{
+  "iou_threshold": 0.3,
+  "truth_boxes": [
+    [
+      83,
+      69,
+      173.611,
+      187.06900000000002
+    ]
+  ],
+  "candidates": [
+    {
+      "number": 1,
+      "bbox": [
+        73,
+        87,
+        142,
+        194
+      ],
+      "best_iou": 0.4848432004317164,
+      "matched": true
+    },
+    {
+      "number": 2,
+      "bbox": [
+        232,
+        238,
+        252,
+        256
+      ],
+      "best_iou": 0.0,
+      "matched": false
+    },
+    {
+      "number": 3,
+      "bbox": [
+        247,
+        221,
+        256,
+        244
+      ],
+      "best_iou": 0.0,
+      "matched": false
+    },
+    {
+      "number": 4,
+      "bbox": [
+        140,
+        162,
+        148,
+        175
+      ],
+      "best_iou": 0.009721125075767863,
+      "matched": false
+    },
+    {
+      "number": 5,
+      "bbox": [
+        150,
+        239,
+        161,
+        249
+      ],
+      "best_iou": 0.0,
+      "matched": false
+    }
+  ],
+  "matched_candidates": 1,
+  "unmatched_candidates": 4,
+  "missed_annotations": 0
+}
