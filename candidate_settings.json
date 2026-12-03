@@ -1,0 +1,5 @@
+{
+  "brightness_threshold": 220,
+  "minimum_area": 30,
+  "maximum_candidates": 5
+}
