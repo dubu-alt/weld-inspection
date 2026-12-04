@@ -35,7 +35,11 @@ def main():
     candidate_boxes = []
     for number, contour in enumerate(candidates, start=1):
         x, y, width, height = cv2.boundingRect(contour)
-        candidate_boxes.append({"number": number, "bbox": [x, y, x + width, y + height]})
+        candidate_boxes.append({
+            "number": number,
+            "bbox": [x, y, x + width, y + height],
+            "area": cv2.contourArea(contour),
+        })
         cv2.rectangle(marked, (x, y), (x + width - 1, y + height - 1), (0, 80, 255), 2)
         cv2.putText(marked, str(number), (min(x, image.shape[1] - 16), max(14, y - 4)),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.45, (0, 80, 255), 1, cv2.LINE_AA)
@@ -47,6 +51,7 @@ def main():
 
     record = {
         "image_sha256": hashlib.sha256(image_path.read_bytes()).hexdigest(),
+        "settings": settings,
         "candidates": candidate_boxes,
     }
     (folder / "outputs" / "candidate_boxes.json").write_text(
