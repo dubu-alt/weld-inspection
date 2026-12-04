@@ -1,4 +1,5 @@
 {
+  "image_sha256": "205c41be9c4c4899d7d9fc23d297f8a2e068dee83eae33ef58b6a3ec87d5336a",
   "iou_threshold": 0.3,
   "truth_boxes": [
     [

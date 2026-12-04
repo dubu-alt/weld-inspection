@@ -1,0 +1,21 @@
+{
+  "scope": "one_practice_region",
+  "image_sha256": "205c41be9c4c4899d7d9fc23d297f8a2e068dee83eae33ef58b6a3ec87d5336a",
+  "iou_threshold": 0.3,
+  "before": {
+    "candidate_count": 5,
+    "matched_candidates": 1,
+    "precision": 0.2,
+    "defect_region_detected": true,
+    "region_recall": 1.0,
+    "missed_annotations": 0
+  },
+  "after": {
+    "candidate_count": 1,
+    "matched_candidates": 1,
+    "precision": 1.0,
+    "defect_region_detected": true,
+    "region_recall": 1.0,
+    "missed_annotations": 0
+  }
+}

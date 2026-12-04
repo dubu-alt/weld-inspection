@@ -17,6 +17,24 @@ def intersection_over_union(first, second):
     return intersection / union if union > 0 else 0.0
 
 
+def match_boxes(candidates, truth_boxes, threshold):
+    overlaps = [[intersection_over_union(candidate["bbox"], truth)
+                 for truth in truth_boxes] for candidate in candidates]
+    eligible = sorted(
+        [(score, i, j) for i, row in enumerate(overlaps)
+         for j, score in enumerate(row) if score >= threshold],
+        key=lambda item: (-item[0], item[1], item[2]),
+    )
+    matched_candidates, matched_truths = set(), set()
+    for score, i, j in eligible:
+        # 같은 정답을 여러 후보가 가리켜도 중복으로 정답 처리하지 않는다.
+        if i not in matched_candidates and j not in matched_truths:
+            matched_candidates.add(i)
+            matched_truths.add(j)
+
+    return overlaps, matched_candidates, matched_truths
+
+
 def draw_box(image, box, color, label):
     left, top, right, bottom = [round(value) for value in box]
     cv2.rectangle(image, (left, top), (right - 1, bottom - 1), color, 2)
@@ -68,20 +86,8 @@ def main():
             truth_boxes.append([left, top, right, bottom])
 
     candidates = record["candidates"]
-    overlaps = [[intersection_over_union(candidate["bbox"], truth)
-                 for truth in truth_boxes] for candidate in candidates]
     threshold = 0.3
-    eligible = sorted(
-        [(score, i, j) for i, row in enumerate(overlaps)
-         for j, score in enumerate(row) if score >= threshold],
-        key=lambda item: (-item[0], item[1], item[2]),
-    )
-    matched_candidates, matched_truths = set(), set()
-    for score, i, j in eligible:
-        # 같은 정답을 여러 후보가 가리켜도 중복으로 정답 처리하지 않는다.
-        if i not in matched_candidates and j not in matched_truths:
-            matched_candidates.add(i)
-            matched_truths.add(j)
+    overlaps, matched_candidates, matched_truths = match_boxes(candidates, truth_boxes, threshold)
 
     reference = cv2.cvtColor(image, cv2.COLOR_GRAY2BGR)
     for truth in truth_boxes:
@@ -100,6 +106,7 @@ def main():
         print("[확인 필요] 정답 비교 사진을 저장하지 못했습니다.")
         return 1
     result = {
+        "image_sha256": image_hash,
         "iou_threshold": threshold,
         "truth_boxes": truth_boxes,
         "candidates": rows,
