@@ -1,0 +1,9 @@
+dataset_id: f7j76vz53p
+version: 1
+source_folders:
+  - test
+  - train/train_fold_1
+raw_dir: data/raw
+workers: 4
+timeout_seconds: 30
+attempts: 3
