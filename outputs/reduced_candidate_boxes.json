@@ -1,0 +1,18 @@
+{
+  "image_sha256": "205c41be9c4c4899d7d9fc23d297f8a2e068dee83eae33ef58b6a3ec87d5336a",
+  "minimum_area": 200,
+  "before_count": 5,
+  "after_count": 1,
+  "candidates": [
+    {
+      "number": 1,
+      "bbox": [
+        73,
+        87,
+        142,
+        194
+      ],
+      "area": 2351.0
+    }
+  ]
+}
