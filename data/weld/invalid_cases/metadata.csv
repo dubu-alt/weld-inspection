@@ -1,0 +1,5 @@
+inspection_id,weld_id,split,condition,inspection_round,pair_id,source_photo,width,height,image_path
+invalid_0001_r1,invalid_w0001,invalid,standard,1,,20230612_102225,256,256,data/weld/invalid_cases/images/invalid_0001_r1.png
+invalid_0002_r1,invalid_w0002,invalid,standard,1,,20230612_102225,256,256,data/weld/invalid_cases/images/invalid_0002_r1.png
+invalid_0003_r1,invalid_w0003,invalid,unknown,1,,20230612_102225,256,256,data/weld/invalid_cases/images/invalid_0003_r1.png
+invalid_0001_r1,invalid_w0004,invalid,standard,1,,20230612_102225,256,256,data/weld/invalid_cases/images/invalid_0004_r1.png

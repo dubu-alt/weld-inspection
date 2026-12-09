@@ -1,0 +1,5 @@
+pair_id,weld_id,first_inspection_id,second_inspection_id,reason
+dry_run_p0002,dry_run_w0002,dry_run_0002_r1,dry_run_0002_r2,low_light
+dry_run_p0003,dry_run_w0003,dry_run_0003_r1,dry_run_0003_r2,glare
+dry_run_p0005,dry_run_w0005,dry_run_0005_r1,dry_run_0005_r2,glare
+dry_run_p0007,dry_run_w0007,dry_run_0007_r1,dry_run_0007_r2,low_light

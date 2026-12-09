@@ -12,3 +12,13 @@ source_split:
   dev_source_photos: 14
   eval_source_photos: 14
   practice_metadata: outputs/crop_metadata.json
+generation:
+  size: 256
+  grid_step: 32
+  boundary_distance: 48
+  minimum_box_side: 8
+  minimum_box_fraction: 0.25
+  inspection_regions: configs/inspection_regions.json
+  train_defect: 18
+  train_normal: 18
+  downloaded_on: '2026-12-04'

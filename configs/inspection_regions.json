@@ -1,0 +1,320 @@
+{
+  "review_method": "visual review of source images, reference boxes and generated normal-region montages; ambiguous areas excluded",
+  "normal_rule": "A visible bead boundary and adjacent surface are required; any overlap with a reference defect is excluded.",
+  "excluded_cases": "Background-only tiles, rulers, barely visible bead edges, ambiguous damaged surfaces and tiny clipped defects are excluded.",
+  "regions": {
+    "train": [
+      {
+        "image_path": "data/raw/test/20230612_101445_jpg.rf.f939d2aae8150ef358e849d17fa61835.jpg",
+        "bead_boundary": [
+          0,
+          315,
+          640,
+          370
+        ],
+        "roles": [
+          "normal",
+          "defect"
+        ]
+      },
+      {
+        "image_path": "data/raw/test/20230612_102253_jpg.rf.4f90896f91209d67275f4a262585942e.jpg",
+        "bead_boundary": [
+          0,
+          150,
+          640,
+          230
+        ],
+        "roles": [
+          "normal",
+          "defect"
+        ]
+      },
+      {
+        "image_path": "data/raw/test/20230612_103905_jpg.rf.52ddb08dbf76226a302841e1dbc0f0d5.jpg",
+        "bead_boundary": [
+          0,
+          280,
+          640,
+          320
+        ],
+        "roles": [
+          "normal",
+          "defect"
+        ],
+        "exclude_rectangles": [
+          [
+            0,
+            480,
+            640,
+            640
+          ]
+        ]
+      },
+      {
+        "image_path": "data/raw/test/20230612_111148_jpg.rf.65e94ab12bb63a5df201b54cf5cd01c1.jpg",
+        "bead_boundary": [
+          180,
+          0,
+          600,
+          640
+        ],
+        "roles": [
+          "defect"
+        ]
+      },
+      {
+        "image_path": "data/raw/test/IMG_20240516_142653_jpg.rf.e083a873846a4615a4cfd115cd12fbe8.jpg",
+        "bead_boundary": [
+          0,
+          305,
+          640,
+          345
+        ],
+        "roles": [
+          "defect"
+        ]
+      }
+    ],
+    "dev": [
+      {
+        "image_path": "data/raw/test/20230612_102144_jpg.rf.56623a8b87554fe36bd2054630191e48.jpg",
+        "bead_boundary": [
+          0,
+          500,
+          640,
+          600
+        ],
+        "roles": [
+          "defect"
+        ]
+      },
+      {
+        "image_path": "data/raw/test/20230612_102225_jpg.rf.bcf6aa44711c7db6d245fe294a01bcde.jpg",
+        "bead_boundary": [
+          0,
+          280,
+          640,
+          510
+        ],
+        "roles": [
+          "normal",
+          "defect"
+        ]
+      },
+      {
+        "image_path": "data/raw/test/20230612_102317_jpg.rf.689971176ebe4e173b927b0efacd7161.jpg",
+        "bead_boundary": [
+          0,
+          220,
+          640,
+          600
+        ],
+        "roles": [
+          "defect"
+        ]
+      },
+      {
+        "image_path": "data/raw/test/20230612_103925_jpg.rf.4448aa404b79332b2bb50e4d510dd0d1.jpg",
+        "bead_boundary": [
+          0,
+          240,
+          640,
+          300
+        ],
+        "roles": [
+          "normal",
+          "defect"
+        ]
+      },
+      {
+        "image_path": "data/raw/test/20230612_110535_jpg.rf.1b6a0b140bed85851f1de191868656d3.jpg",
+        "bead_boundary": [
+          0,
+          350,
+          640,
+          300
+        ],
+        "roles": [
+          "normal",
+          "defect"
+        ]
+      },
+      {
+        "image_path": "data/raw/test/20230612_114235_jpg.rf.71de0158540d169cb49d91d139f13b50.jpg",
+        "bead_boundary": [
+          0,
+          510,
+          640,
+          540
+        ],
+        "roles": [
+          "normal",
+          "defect"
+        ]
+      },
+      {
+        "image_path": "data/raw/test/20230612_115752_jpg.rf.93b7d431834008ce19fe71b7c2109245.jpg",
+        "bead_boundary": [
+          0,
+          450,
+          640,
+          600
+        ],
+        "roles": [
+          "defect"
+        ]
+      },
+      {
+        "image_path": "data/raw/test/IMG_20240516_142935_jpg.rf.b2197c19540c972bb5e1f49168f94acf.jpg",
+        "bead_boundary": [
+          0,
+          500,
+          640,
+          350
+        ],
+        "roles": [
+          "defect"
+        ]
+      }
+    ],
+    "eval": [
+      {
+        "image_path": "data/raw/test/20230612_101501_jpg.rf.20ee899988e53801e9110d263efb8261.jpg",
+        "bead_boundary": [
+          0,
+          340,
+          640,
+          430
+        ],
+        "roles": [
+          "defect"
+        ]
+      },
+      {
+        "image_path": "data/raw/test/20230612_101501_jpg.rf.df98165ff150736a0227703114ece3f5.jpg",
+        "bead_boundary": [
+          0,
+          390,
+          640,
+          400
+        ],
+        "roles": [
+          "defect"
+        ]
+      },
+      {
+        "image_path": "data/raw/test/20230612_101510_jpg.rf.bd012d4441ab6e68e9e58a0a4def7afd.jpg",
+        "bead_boundary": [
+          0,
+          500,
+          500,
+          0
+        ],
+        "roles": [
+          "defect"
+        ]
+      },
+      {
+        "image_path": "data/raw/test/20230612_101510_jpg.rf.fd1bb0550f4f7336099608484085e000.jpg",
+        "bead_boundary": [
+          0,
+          350,
+          640,
+          100
+        ],
+        "roles": [
+          "defect"
+        ]
+      },
+      {
+        "image_path": "data/raw/test/20230612_102741_jpg.rf.e3a028f45a8856c2402a4ea6758f1a9c.jpg",
+        "bead_boundary": [
+          0,
+          150,
+          640,
+          220
+        ],
+        "roles": [
+          "normal",
+          "defect"
+        ]
+      },
+      {
+        "image_path": "data/raw/test/20230612_103120_jpg.rf.a8f3bf25e4ba3c8127d8b147ab1c1ee1.jpg",
+        "bead_boundary": [
+          0,
+          200,
+          640,
+          280
+        ],
+        "roles": [
+          "normal",
+          "defect"
+        ]
+      },
+      {
+        "image_path": "data/raw/test/20230612_115702_jpg.rf.6d7ef002f0ccfe96db877f91293befb8.jpg",
+        "bead_boundary": [
+          0,
+          430,
+          640,
+          550
+        ],
+        "roles": [
+          "defect"
+        ]
+      },
+      {
+        "image_path": "data/raw/test/IMG_20240516_142517_jpg.rf.7e2e8cffe23a3e61adee20d9b63892ea.jpg",
+        "bead_boundary": [
+          0,
+          470,
+          640,
+          500
+        ],
+        "roles": [
+          "defect"
+        ]
+      },
+      {
+        "image_path": "data/raw/test/IMG_20240516_142747_jpg.rf.8f49368131c913be2671120703aaaa24.jpg",
+        "bead_boundary": [
+          0,
+          300,
+          640,
+          620
+        ],
+        "roles": [
+          "normal"
+        ]
+      },
+      {
+        "image_path": "data/raw/test/IMG_20240516_142833_jpg.rf.fa4bc860f0ec44883d4eb3b53dc3e2fe.jpg",
+        "bead_boundary": [
+          0,
+          340,
+          640,
+          520
+        ],
+        "roles": [
+          "defect"
+        ]
+      },
+      {
+        "image_path": "data/raw/test/IMG_20240516_142909_jpg.rf.0f59db42fa4f4d0c9521255093d5d43c.jpg",
+        "bead_boundary": [
+          0,
+          335,
+          640,
+          410
+        ],
+        "roles": [
+          "defect"
+        ],
+        "exclude_rectangles": []
+      }
+    ]
+  },
+  "source_split_sha256": "5fcba3a79a25f02a73d218ca6fee1df4ac3c32923459b91bb46a82e72cdf9943"
+}

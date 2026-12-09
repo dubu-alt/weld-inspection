@@ -1,0 +1,61 @@
+{
+  "images": [
+    {
+      "id": 1,
+      "file_name": "data/weld/invalid_cases/images/invalid_0001_r1.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": 2,
+      "file_name": "data/weld/invalid_cases/images/invalid_0002_r1.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": 3,
+      "file_name": "data/weld/invalid_cases/images/invalid_0003_r1.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": 4,
+      "file_name": "data/weld/invalid_cases/images/invalid_0004_r1.png",
+      "width": 256,
+      "height": 256
+    }
+  ],
+  "annotations": [
+    {
+      "id": 1,
+      "image_id": 2,
+      "category_id": 1,
+      "bbox": [
+        -10,
+        20,
+        30,
+        30
+      ],
+      "area": 900,
+      "iscrowd": 0,
+      "segmentation": []
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "slag inclusion",
+      "supercategory": "weld-defect-det"
+    },
+    {
+      "id": 2,
+      "name": "spatter",
+      "supercategory": "weld-defect-det"
+    },
+    {
+      "id": 3,
+      "name": "undercut",
+      "supercategory": "weld-defect-det"
+    }
+  ]
+}
